@@ -1,0 +1,171 @@
+import java.util.Scanner;
+
+public class act2_function {
+     double balance = 3000.00;
+     Scanner sc = new Scanner(System.in);
+
+     //SHOW MENU
+    public void showMenu() {
+        System.out.println("\n===Main Menu===");
+        System.out.println("1. Calculator");
+        System.out.println("2. ATM");
+        System.out.println("3. Prime & Composite Checker");
+        System.out.println("4. Exit");
+        System.out.print("Enter your choice: ");
+        
+        int choice = sc.nextInt();
+
+        switch (choice) {
+            case 1:
+                calcu();
+                break;
+            case 2:
+                atm();
+                break;
+            case 3:
+                primeCompositeChecker();
+                break;
+            case 4:
+                System.out.println("Exiting...");
+                break;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+                showMenu(); // Call showMenu again for invalid input
+                break;
+        }
+    }
+    //CALCULATOR
+    public void calcu(){
+        System.out.println("\nCalculator selected.");
+        char ope;
+            System.out.print("Enter first number: ");
+            double num1 = sc.nextDouble(); 
+
+            System.out.print("Enter operation (+, -, *, /): ");
+            ope = sc.next().charAt(0);
+
+            System.out.print("Enter second number: ");
+            double num2 = sc.nextDouble();                    
+
+            double result;
+                        
+            switch (ope) {
+                case '+':
+                    result = num1 + num2;
+                    System.out.println("Result: " + result);
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    System.out.println("Result: " + result);
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    System.out.println("Result: " + result);
+                    break;
+                case '/':
+                    if (num2 != 0) {
+                        result = num1 / num2;
+                        System.out.println("Result: " + result);
+                    } else {
+                    System.out.println("Syntax Error");
+                    }
+                    break;
+                default:
+                    System.out.println("Invalid operation. Please try again.");
+            }
+
+        System.out.print("Do you want to try again? (Y/N): ");
+        char retryChoice = sc.next().toLowerCase().charAt(0);
+
+        if (retryChoice == 'y') {
+            calcu();  // Uulitin lang ang Calculator
+        } else {
+            showMenu();  // Babalik na sa Main Menu
+        }
+    }
+
+    //ATM
+    public void atm(){
+        
+        System.out.println("\nATM selected.");
+        int atmcho;         
+
+            System.out.println("\n===ATM Menu===");
+            System.out.println("1. Check Balance");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.print("Enter your choice: ");
+            atmcho = sc.nextInt();
+                            
+            switch (atmcho) {
+                case 1:
+                    System.out.println("Your balance is: " + balance);
+                    break;
+                case 2:
+                    System.out.print("Enter amount to deposit: ");
+                    double dep = sc.nextDouble();
+                    balance += dep;
+                    System.out.println("Amount deposited successfully.");
+                    System.out.println("New balance: " + balance);
+                    break;
+                case 3:
+                    System.out.print("Enter amount to withdraw: ");
+                    double with = sc.nextDouble();
+                    if (with <= balance) {
+                        balance -= with;
+                        System.out.println("Amount withdrawn successfully.");
+                        System.out.println("New balance: " + balance);
+                    } else {
+                        System.out.println("Invalid amount. Please enter a valid amount.");
+                    }
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+
+        System.out.print("Do you want to try again? (Y/N): ");
+        char retryChoice = sc.next().toLowerCase().charAt(0);
+
+        if (retryChoice == 'y') {
+            atm();  // Uulitin lang ang ATM
+        } else {
+            showMenu();  // Babalik na sa Main Menu
+        }
+    }
+
+    //PRIME & COMPOSITE CHECKER
+    public void primeCompositeChecker(){
+        System.out.println("\nPrime & Composite Checker selected.");
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+
+        if (num <= 1) {
+            System.out.println(num + " is neither prime nor composite.");
+        } else {
+            int i; // Declared outside the loop so we can check it after
+
+            for (i = 2; i <= num / 2; i++) {
+                if (num % i == 0) {
+                    break; // Stops early if a divisor is found
+                }
+            }
+
+            if (i > num / 2) {
+                System.out.println(num + " is a prime number.");
+            } else {
+                System.out.println(num + " is a composite number.");
+                }
+        }
+
+        System.out.print("Do you want to try again? (Y/N): ");
+        char retryChoice = sc.next().toLowerCase().charAt(0);
+
+        if (retryChoice == 'y') {
+            primeCompositeChecker();  // Uulitin lang ang Prime & Composite Checker
+        } else {
+            showMenu();  // Babalik na sa Main Menu
+        }
+    }
+
+}
