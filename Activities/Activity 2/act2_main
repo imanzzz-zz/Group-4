@@ -1,0 +1,8 @@
+public class act2_main {
+
+    public static void main(String[] args) {
+        act2_function func = new act2_function();
+        func.showMenu();
+    }
+
+}
